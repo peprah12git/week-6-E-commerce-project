@@ -3,7 +3,7 @@ package com.week6.week_6_e_commerce.models;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-
+import java.util.List;
 import java.time.LocalDateTime;
 
 @Entity
