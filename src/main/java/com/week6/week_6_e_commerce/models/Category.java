@@ -21,9 +21,9 @@ public class Category {
     @Column(name = "category_name", nullable = false, length = 100)
     private String categoryName;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(columnDefinition = "description")
     private String description;
 
-    @OneToMany(mappedBy = "category")
+    @OneToMany(mappedBy = "category", fetch = FetchType.LAZY)
     private List<Product> products;
 }

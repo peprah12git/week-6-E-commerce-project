@@ -3,6 +3,8 @@ package com.week6.week_6_e_commerce.models;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "OrderItems")
 @Getter
@@ -20,7 +22,7 @@ public class OrderItem {
     private Integer quantity;
 
     @Column(name = "unit_price", nullable = false)
-    private Double unitPrice;
+    private BigDecimal unitPrice;
 
     @ManyToOne
     @JoinColumn(name = "order_id")

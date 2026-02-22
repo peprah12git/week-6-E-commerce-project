@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 @Entity
@@ -17,23 +18,26 @@ public class Review {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "review_id")
-    private Integer reviewId;
+    private int reviewId;
 
-    @Column(nullable = false)
+    @Column(name = "user_id")
+    private int userId;
+
+    @Column(name = "product_id")
+    private int productId;
+
+    @Transient
+    private String userName;
+
+    @Transient
+    private String productName;
+
+    @Column(name = "rating")
     private Integer rating;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "comment")
     private String comment;
 
-    @CreationTimestamp
-    @Column(name = "review_date", updatable = false)
-    private LocalDateTime reviewDate;
-
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-    private User user;
-
-    @ManyToOne
-    @JoinColumn(name = "product_id")
-    private Product product;
+    @Column(name = "review_date", updatable = false, insertable = false)
+    private Timestamp reviewDate;
 }
