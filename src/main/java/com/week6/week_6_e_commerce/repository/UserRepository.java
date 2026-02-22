@@ -22,7 +22,6 @@ public interface UserRepository extends JpaRepository<User, Integer> {
         // Find by name containing a keyword (case-insensitive search)
         List<User> findByNameContainingIgnoreCase(String keyword);
 
-        // ---- Custom JPQL Queries ----
 
         // Find user by email and role
         @Query("SELECT u FROM User u WHERE u.email = :email AND u.role = :role")
